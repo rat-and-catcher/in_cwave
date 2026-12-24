@@ -37,8 +37,8 @@ And, probably, can't maintain it further. MinGW compilation seems possible,
 but looks more and more dangerous, especially with new Winamp SDK files._
 
 **ADDED** (24-Dec-29) _Now we completely lost MinGW / CodeBlocks compatibility.
-The related files stay in repo, but MinGW buid not work at all. Probably, we return
-to it, probably not_.
+The related files stay in repo, but MinGW build not work at all. Probably, we
+return it, probably not_.
 
 **NOTE** From V02.02.03 we provide different build configurations for
 current Windows (Vista+) and Windows XP for both supported development
