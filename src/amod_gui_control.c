@@ -4,7 +4,7 @@
  *      amod_gui_control.c -- advanced modulator GUI setup
  *      (this file is "add-in" to gui_cwave.c)
  *
- * Copyright (c) 2010-2025, Rat and Catcher Technologies
+ * Copyright (c) 2010-2026, Rat and Catcher Technologies
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -59,6 +59,8 @@ typedef struct tagAMOD_GUI_CONTEXT
  int newnode_def_id;                    // the default ID of new DSP node
  // GUI internals
  int timer_id;                          // timer identifier
+ BOOL is_running_shown;                 // TRUE, if window show 'trascode state'
+ CTL_BORDER_FRAME *cbf;                 // border frame object
  // the shown values of the counters
  uint64_t snfr_play;                    // playback sample counter
  uint64_t snfr_trans;                   // transcode sample counter
@@ -989,8 +991,40 @@ static void ShowHideExceptions(HWND hwnd, BOOL new_endis, AMOD_GUI_CONTEXT *agc)
     , rect.bottom - rect.top + 1
     , SWP_NOMOVE | SWP_NOOWNERZORDER | SWP_NOZORDER);
 
+ // new border
+ if(agc -> is_running_shown)
+ {
+  ctl_border_endis(agc -> cbf, hwnd, agc -> is_running_shown, new_endis);
+ }
+
+ // update
  fecs_set_endis_all(new_endis);
  ShowFPExceptions(hwnd, new_endis, TRUE, agc);
+}
+
+/* set window title for different running modes
+*/
+static void SetCurrentDlgTitle(HWND hwnd, BOOL is_run)
+{
+ // window title with version
+ static const TCHAR basic_title[] =
+    _T("Advanced CWAVE Quad Modulator, version ") _T(VERSION_IN_CWAVE)
+    _T(" (") _T(__DATE__)
+#if defined(_DEBUG)
+    _T(" / ") _T(__TIME__)
+#endif
+    _T(")");
+ static const TCHAR running[] =
+    _T(" -- TRANSCODE IS RUNNING!!");
+
+ TCHAR current_title[(sizeof(basic_title) + sizeof(running)) / sizeof(TCHAR) + 2] = _T("");
+
+ _tcscpy(current_title, basic_title);
+ if(is_run)
+ {
+  _tcscat(current_title, running);
+ }
+ SetWindowText(hwnd, current_title);
 }
 
 /* The advanced setup dialog
@@ -1007,15 +1041,9 @@ static BOOL Setup_Dlg_OnInitDialog(HWND hwnd, HWND hwndFocus, LPARAM lParam)
 
  SetWindowLongPtr(hwnd, GWLP_USERDATA, (LONG_PTR)agc);
 
- // window title with version
- SetWindowText(hwnd,
-    _T("Advanced CWAVE Quad Modulator, version ") _T(VERSION_IN_CWAVE)
-    _T(" (") _T(__DATE__)
-#if defined(_DEBUG)
-    _T(" / ") _T(__TIME__)
-#endif
-    _T(")")
-    );
+ agc -> cbf = ctl_border_create(hwnd, agc -> is_running_shown, RGB(0xFF, 0x00, 0x00));
+
+ SetCurrentDlgTitle(hwnd, agc -> is_running_shown);
 
  // DSP List Box
  GetDspList(hwnd, agc);
@@ -1108,6 +1136,7 @@ static BOOL Setup_Dlg_OnInitDialog(HWND hwnd, HWND hwndFocus, LPARAM lParam)
 
  // create the timer 200 ms
  agc -> timer_id = SetTimer(hwnd, 308 /* ID */, 200 /* ms */, (TIMERPROC)NULL);
+
  return TRUE;                   // default focus
 }
 
@@ -1680,14 +1709,9 @@ static void Setup_Dlg_OnCommand(HWND hwnd, int id, HWND hwndCtl, UINT codeNotify
    break;
 
   // termination
-  case IDCANCEL:                // exit dialog -- free all
+  case IDCANCEL:                // exit dialog -- free all (free moved to OnDestroy())
   case IDOK:                    // -"-
    // complete:
-   if(!agc -> timer_id)
-   {
-    KillTimer(hwnd, agc -> timer_id);
-    agc -> timer_id = 0;
-   }
    EndDialog(hwnd, 0);
    break;
  }
@@ -1738,6 +1762,7 @@ static UINT Setup_Dlg_OnHscroll(HWND hwnd, HWND hwndCtl, UINT code, int pos)
 static void Setup_Dlg_OnTimer(HWND hwnd, UINT id)
 {
  AMOD_GUI_CONTEXT *agc = (AMOD_GUI_CONTEXT *)GetWindowLongPtr(hwnd, GWLP_USERDATA);
+ BOOL is_now_run = (aint_read(&(the.is_transcode_in_progress)) != 0);
 
  // here we check (and, if need, update GUI state) if the module state
  // was changed asynchronously
@@ -1749,6 +1774,31 @@ static void Setup_Dlg_OnTimer(HWND hwnd, UINT id)
  ShowDesubnCounters(hwnd, FALSE, FALSE, FALSE, agc);
  // FP exception statistics:
  ShowFPExceptions(hwnd, the.cfg.is_fp_check, FALSE, agc);
+ // Window look (title etc.)
+ if(is_now_run != agc -> is_running_shown)
+ {
+  agc -> is_running_shown = is_now_run;
+  SetCurrentDlgTitle(hwnd, is_now_run);
+  ctl_border_endis(agc -> cbf, hwnd, is_now_run, FALSE);
+ }
+}
+
+/* the window destroy handler (some essintial cleanup)
+*/
+static void Setup_Dlg_OnDestroy(HWND hwnd)
+{
+ AMOD_GUI_CONTEXT *agc = (AMOD_GUI_CONTEXT *)GetWindowLongPtr(hwnd, GWLP_USERDATA);
+
+ if(!agc -> timer_id)
+ {
+  KillTimer(hwnd, agc -> timer_id);
+  agc -> timer_id = 0;
+ }
+ if(NULL != agc -> cbf)
+ {
+  ctl_border_destroy(agc -> cbf, hwnd);
+  agc -> cbf = NULL;
+ }
 }
 
 /* the main dialog function
@@ -1764,6 +1814,7 @@ static BOOL CALLBACK Setup_DlgProc(HWND hDlg, UINT uMsg,
   HANDLE_MSG(hDlg, WM_COMMAND,          Setup_Dlg_OnCommand);
   HANDLE_MSG(hDlg, WM_HSCROLL,          Setup_Dlg_OnHscroll);
   HANDLE_MSG(hDlg, WM_TIMER,            Setup_Dlg_OnTimer);
+  HANDLE_MSG(hDlg, WM_DESTROY,          Setup_Dlg_OnDestroy);
   default:
    fProcessed = FALSE;
    break;
@@ -1785,6 +1836,8 @@ void amgui_setup_dialog(HINSTANCE hi, HWND hwndParent)
  aguic.loc_hi = hi;
  aguic.newnode_def_id = newnode_def_id;
  aguic.timer_id = 0;
+ aguic.is_running_shown = (aint_read(&(the.is_transcode_in_progress)) != 0);
+ aguic.cbf = NULL;
  aguic.snfr_play = aguic.snfr_trans = 0ULL;
  aguic.snrj_play = aguic.snfr_trans = 0ULL;
  aguic.sl_cnt    = aguic.sr_cnt     = 0;

@@ -3,7 +3,7 @@
  *
  *      in_cwave.h -- input / quad modulation plug-in -- common declarations
  *
- * Copyright (c) 2010-2025, Rat and Catcher Technologies
+ * Copyright (c) 2010-2026, Rat and Catcher Technologies
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -85,6 +85,7 @@
 #include "fp_check.h"
 #include "cwave.h"
 #include "hcontrols.h"
+#include "ctl_border.h"
 #include "crc32.h"
 #include "lpf_hilbert_quad.h"
 #include "sound_render.h"
@@ -101,7 +102,7 @@
  */
 
 // see OLD_NEWS and CHANGELOG about versioning
-#define VERSION_IN_CWAVE        "V2.4.4"
+#define VERSION_IN_CWAVE        "V2.4.5"
 
 // some compiler specifics
 #if defined(_MSC_VER)
@@ -472,6 +473,9 @@ typedef struct tagIN_CWAVE
  // modulator conexts (include analitic converters)
  MOD_CONTEXT mc_playback;                       // modulator context for playback
  MOD_CONTEXT mc_transcode;                      // modulator context for transcode
+
+ // global plugin state
+ A_INT is_transcode_in_progress;                // !=0 -> transcode in progress
 } IN_CWAVE;
 
 

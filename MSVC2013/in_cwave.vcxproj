@@ -160,6 +160,7 @@
     <ClInclude Include="..\src\compatibility\compat_win32_gcc.h" />
     <ClInclude Include="..\src\compatibility\compat_gcc.h" />
     <ClInclude Include="..\src\crc32.h" />
+    <ClInclude Include="..\src\ctl_border.h" />
     <ClInclude Include="..\src\cwave.h" />
     <ClInclude Include="..\src\fp_check.h" />
     <ClInclude Include="..\src\hblpf.h" />
@@ -179,6 +180,7 @@
     <ClCompile Include="..\src\cmalloc.c" />
     <ClCompile Include="..\src\config.c" />
     <ClCompile Include="..\src\crc32.c" />
+    <ClCompile Include="..\src\ctl_border.c" />
     <ClCompile Include="..\src\fp_check.c" />
     <ClCompile Include="..\src\gui_cwave.c" />
     <ClCompile Include="..\src\hblpf.c" />

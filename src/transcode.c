@@ -7,7 +7,7 @@
  *      -- his sources of WinAmp plugin for WavPack playback is a single
  *      point, where we found WinAmp transcoding API.
  *
- * Copyright (c) 2010-2023, Rat and Catcher Technologies
+ * Copyright (c) 2010-2026, Rat and Catcher Technologies
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -74,6 +74,9 @@ __declspec(dllexport) intptr_t
 
  *size = (int)sz;
 
+ // enter into tranccode mode
+ InterlockedIncrement(&(the.is_transcode_in_progress));
+
  return ((intptr_t)mc);
 }
 
@@ -115,6 +118,9 @@ __declspec(dllexport) void winampGetExtendedRead_close(intptr_t handle)
  MOD_CONTEXT *mc = (MOD_CONTEXT *)handle;
 
  mod_context_fclose(mc);
+
+ // leave tranccode mode
+ InterlockedDecrement(&(the.is_transcode_in_progress));
 }
 
 /* the End...

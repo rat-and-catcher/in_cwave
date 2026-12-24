@@ -3,7 +3,7 @@
  *
  *      in_cwave.c -- the DllMain, module-wide 'the' stuff
  *
- * Copyright (c) 2010-2024, Rat and Catcher Technologies
+ * Copyright (c) 2010-2026, Rat and Catcher Technologies
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -567,6 +567,10 @@ __declspec(dllexport) In_Module *winampGetInModule2(void)
  // the.cfg.dsp_list now is property of amod or free()'d by it's _init()
  the.cfg.dsp_list = NULL;
 
+ // the modeule global state
+ aint_write(&(the.is_transcode_in_progress), 0);
+
+ // told to host about us
  make_exts_list(the.cfg.is_wav_support, the.cfg.is_rwave_support);
  return get_playback_iface();
 }

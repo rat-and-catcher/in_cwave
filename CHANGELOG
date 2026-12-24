@@ -63,3 +63,5 @@ in_cwave V1.*.* (Unpublic!) Versions History -- see OLD_NEWS
         (very old code) + some Pharisaical atomic addons. Lock Winamp from exit while
         working top-level dialogs shown (DOES NOT WORK ON XMPlay). Seems, we lost MinGW
         compatibility. Some (probably) improvement playback thread termination.
+24-Dec-2026 -- V2.4.5 -- Change GUI window title + red border during transcoding;
+        more correct main dialog cleanup.

@@ -25,8 +25,8 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 2,4,4,1
- PRODUCTVERSION 2,4,4,1
+ FILEVERSION 2,4,5,1
+ PRODUCTVERSION 2,4,5,1
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x29L
@@ -44,13 +44,13 @@ BEGIN
             VALUE "Comments", "This software licensed according BSD-like license"
             VALUE "CompanyName", "Rat and Catcher Technologies"
             VALUE "FileDescription", "CWAVE/RWAVE(WAV) universal quad modulator for Winamp (XMPlay)"
-            VALUE "FileVersion", "2.4.4.1"
+            VALUE "FileVersion", "2.4.5.1"
             VALUE "InternalName", "CWAVE Winamp quad modulator"
-            VALUE "LegalCopyright", "Copyright (C) 2010-2025 Rat and Catcher Technologies"
+            VALUE "LegalCopyright", "Copyright (C) 2010-2026 Rat and Catcher Technologies"
             VALUE "OriginalFilename", "in_cwave.dll"
             VALUE "PrivateBuild", "experimental 'total' quad modulator"
             VALUE "ProductName", "Quad Audio Wave Morphing Tools Set"
-            VALUE "ProductVersion", "2.4.4.1"
+            VALUE "ProductVersion", "2.4.5.1"
         END
     END
     BLOCK "VarFileInfo"
@@ -236,7 +236,7 @@ BEGIN
     PUSHBUTTON      "Bugs control...",IDB_SYSETUP,448,252,80,14
     CONTROL         "24 bits decoding",IDC_ADV24BITS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,448,271,80,10
     CONTROL         "Show this by ALT+3",IDC_SHOWPLAY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,448,283,80,10
-    GROUPBOX        "FP Exceptions Statistics",IDC_STATIC,7,300,521,68
+    GROUPBOX        "FP Exceptions Statistics",IDC_STATIC,7,303,521,65
     LTEXT           "Left\nChannel",IDC_STATIC,22,316,29,19
     LTEXT           "Right\nChannel",IDC_STATIC,22,339,29,18
     LTEXT           "TOTAL",IDC_STATIC,105,307,48,9
@@ -406,6 +406,17 @@ BEGIN
     END
 END
 #endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_ADV_SETUP AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
 
 #endif    // Neutral resources
 /////////////////////////////////////////////////////////////////////////////

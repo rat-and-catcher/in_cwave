@@ -2,10 +2,10 @@
 
 It can:
 
-* Works with Winamp (v5.666 recommended) and XMPlay (we have use v3.8.2.3)
-as input plugin for our complex-valued Hilbert conjugate CWAVE audio files
-as well as for any **uncompressed PCM and float WAV files** (fast high
-quality transparent converter to analytical signal included).
+* Works with Winamp (v5.666+ recommended, now we have use V5.92) and XMPlay
+(we have use v3.8.2.3) as input plugin for our complex-valued Hilbert conjugate
+CWAVE audio files as well as for any **uncompressed PCM and float WAV files**
+(fast high quality transparent converter to analytical signal included).
 
 * Execute user-defined DSP-computational graph under input data. Graph
 can contain arbitrary set of spectrum shifting, harmonically phase modulations
@@ -35,6 +35,10 @@ version, which need our compatibility patches.
 **ADDED** (8-Apr-25): _It seems we lost MinGW compatibility or somewhat about.
 And, probably, can't maintain it further. MinGW compilation seems possible,
 but looks more and more dangerous, especially with new Winamp SDK files._
+
+**ADDED** (24-Dec-29) _Now we completely lost MinGW / CodeBlocks compatibility.
+The related files stay in repo, but MinGW buid not work at all. Probably, we return
+to it, probably not_.
 
 **NOTE** From V02.02.03 we provide different build configurations for
 current Windows (Vista+) and Windows XP for both supported development
